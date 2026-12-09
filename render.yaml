@@ -1,0 +1,20 @@
+# Render blueprint: a demo-only deployment on the free plan.
+# The free plan has no persistent disk, so data you add is lost when the service restarts or sleeps;
+# the sample DEMO projects come back by themselves. For lasting data use a paid plan and add a disk mounted at /data.
+services:
+  - type: web
+    name: control-console-demo
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DEMO_MODE
+        value: "1"
+      - key: APP_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_USER
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false   # Render asks for it when the blueprint is created
